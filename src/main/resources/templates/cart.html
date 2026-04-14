@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Giỏ hàng đặt lịch - Wedding Dress</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="container py-5 bg-light">
+    <h2 class="text-center mb-4 text-primary"><i class="fas fa-shopping-cart"></i> ĐƠN ĐẶT LỊCH CỦA BẠN</h2>
+    
+    <div class="card shadow p-4 border-0 rounded-3">
+        <table class="table table-hover align-middle">
+            <thead class="table-danger text-center">
+                <tr>
+                    <th>Hình ảnh</th>
+                    <th>Tên Váy Cưới</th>
+                    <th>Đơn giá thuê</th>
+                    <th>Thao tác</th>
+                </tr>
+            </thead>
+            <tbody class="text-center">
+                <tr th:each="sp : ${cartItems}">
+                    <td>
+                        <img th:src="@{${sp.hinhAnh}}" alt="Váy cưới" style="width: 80px; height: 100px; object-fit: cover;" class="rounded shadow-sm">
+                    </td>
+                    <td th:text="${sp.tenSP}" class="fw-bold text-start text-primary">Tên váy</td>
+                    <td class="text-danger fw-bold" th:text="${#numbers.formatDecimal(sp.giaThue, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'">0</td>
+                    <td>
+                        <a th:href="@{/cart/remove(maSP=${sp.maSP})}" class="btn btn-outline-danger btn-sm" title="Xóa khỏi giỏ">
+                            <i class="fas fa-trash"></i> Xóa
+                        </a>
+                    </td>
+                </tr>
+                <tr th:if="${cartItems == null or cartItems.isEmpty()}">
+                    <td colspan="4" class="text-center py-5 text-muted">
+                        <i class="fas fa-box-open fs-1 d-block mb-3"></i>
+                        Chưa có váy cưới nào trong giỏ. Hãy quay lại và chọn cho mình chiếc váy lộng lẫy nhất nhé!
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <hr>
+
+        <div class="row align-items-center mt-3">
+            <div class="col-md-6">
+                <a href="/" class="btn btn-secondary px-4">
+                    <i class="fas fa-arrow-left"></i> Quay lại chọn váy
+                </a>
+            </div>
+            <div class="col-md-6 text-md-end text-center mt-3 mt-md-0">
+                <h4 class="d-inline me-3">Tổng hóa đơn: <span class="text-danger fw-bold fs-3" th:text="${#numbers.formatDecimal(total, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'">0</span></h4>
+            </div>
+        </div>
+
+        <div class="mt-4 p-4 bg-white rounded border border-info shadow-sm" th:if="${cartItems != null and !cartItems.isEmpty()}">
+            <h5 class="mb-3 text-info"><i class="fas fa-calendar-check"></i> Chọn thời gian thuê váy</h5>
+            
+            <form th:action="@{/cart/checkout}" method="post">
+                <div class="row">
+                    <div class="col-md-5 mb-3">
+                        <label class="form-label fw-bold">Ngày lấy váy (Bắt đầu thuê):</label>
+                        <input type="date" name="ngayBatDauThue" class="form-control" required>
+                    </div>
+                    <div class="col-md-5 mb-3">
+                        <label class="form-label fw-bold">Ngày trả váy (Kết thúc thuê):</label>
+                        <input type="date" name="ngayKetThucThue" class="form-control" required>
+                    </div>
+                    <div class="col-md-2 d-flex align-items-end mb-3">
+                        <button type="submit" class="btn btn-success w-100 fw-bold py-2">
+                            <i class="fas fa-check-circle"></i> CHỐT ĐƠN
+                        </button>
+                    </div>
+                </div>
+                <small class="text-muted fst-italic">* Lưu ý: Bạn cần đăng nhập trước khi bấm chốt đơn.</small>
+            </form>
+        </div>
+        
+    </div>
+</body>
+</html>

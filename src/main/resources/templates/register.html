@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng Ký Thành Viên - WEDDING DRESS</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body { background-color: #fdfaf7; font-family: 'Poppins', sans-serif; }
+        .reg-container { 
+            max-width: 500px; 
+            margin: 50px auto; 
+            background: #fff; 
+            padding: 40px; 
+            border-radius: 20px; 
+            box-shadow: 0 10px 30px rgba(181, 131, 141, 0.1); 
+        }
+        .btn-rose { 
+            background-color: #b5838d; 
+            color: white; 
+            border-radius: 25px; 
+            font-weight: 600;
+            border: none;
+            transition: 0.3s;
+        }
+        .btn-rose:hover { background-color: #a06e78; color: white; transform: translateY(-2px); }
+        .form-control { 
+            border-radius: 10px; 
+            padding: 12px 15px; 
+            border: 1px solid #f1f1f1; 
+            background-color: #fafafa;
+        }
+        .form-control:focus {
+            box-shadow: 0 0 0 0.2rem rgba(181, 131, 141, 0.25);
+            border-color: #b5838d;
+        }
+        .title { color: #6d597a; font-weight: bold; text-align: center; margin-bottom: 10px; }
+        .sub-title { text-align: center; color: #a0a0a0; font-size: 0.9rem; margin-bottom: 30px; }
+    </style>
+</head>
+<body>
+    <div class="reg-container">
+        <h3 class="title">TẠO TÀI KHOẢN</h3>
+        <p class="sub-title">Đăng ký để trải nghiệm dịch vụ thuê váy cưới tốt nhất</p>
+
+        <form th:action="@{/register_process}" th:object="${khachHang}" method="post">
+            
+            <div class="form-group">
+                <label><i class="fas fa-user mr-2"></i>Tên đăng nhập (Username)</label>
+                <input type="text" th:field="*{username}" class="form-control" placeholder="Ví dụ: trang_nguyen123" required>
+            </div>
+
+            <div class="form-group">
+                <label>Họ và tên khách hàng</label>
+                <input type="text" th:field="*{tenKH}" class="form-control" placeholder="Nguyễn Thị Thuỳ Trang" required>
+            </div>
+
+            <div class="form-group">
+                <label>Địa chỉ Email</label>
+                <input type="email" th:field="*{email}" class="form-control" placeholder="name@example.com" required>
+            </div>
+
+            <div class="form-group">
+                <label>Mật khẩu</label>
+                <input type="password" th:field="*{password}" class="form-control" placeholder="••••••••" required>
+            </div>
+
+            <div class="form-group">
+                <label>Số điện thoại</label>
+                <input type="text" th:field="*{sdt}" class="form-control" placeholder="0901xxxxxx" required>
+            </div>
+
+            <div class="form-group">
+                <label>Địa chỉ</label>
+                <input type="text" th:field="*{diaChi}" class="form-control" placeholder="Số nhà, tên đường, quận/huyện...">
+            </div>
+
+            <button type="submit" class="btn btn-rose btn-block py-2 mt-4 shadow-sm">ĐĂNG KÝ NGAY</button>
+            
+            <div class="text-center mt-4">
+                <span class="small text-muted">Bạn đã có tài khoản?</span>
+                <a th:href="@{/login}" class="small font-weight-bold" style="color: #6d597a;"> Đăng nhập tại đây</a>
+            </div>
+        </form>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/js/all.min.js"></script>
+</body>
+</html>

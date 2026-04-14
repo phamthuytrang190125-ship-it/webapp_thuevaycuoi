@@ -1,0 +1,68 @@
+/* product-detail.css */
+body { 
+    background-color: #fdfaf7; 
+    font-family: 'Poppins', sans-serif; 
+}
+
+.product-slider { 
+    background: #fff; 
+    border-radius: 20px; 
+    overflow: hidden; 
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05); 
+}
+
+.carousel-item img { 
+    height: 600px; 
+    object-fit: cover; 
+}
+
+.product-info { 
+    padding: 40px; 
+    background: #fff; 
+    border-radius: 20px; 
+    height: 100%; 
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05); 
+}
+
+.price-detail { 
+    color: #b5838d; 
+    font-size: 2rem; 
+    font-weight: 700; 
+    margin: 20px 0; 
+}
+
+.btn-order { 
+    background-color: #b5838d; 
+    color: white; 
+    padding: 15px 40px; 
+    border-radius: 30px; 
+    font-weight: 600; 
+    font-size: 1.1rem; 
+    transition: 0.3s; 
+    border: none; 
+    width: 100%; 
+}
+
+.btn-order:hover { 
+    background-color: #a06e78; 
+    color: white; 
+    transform: scale(1.02); 
+    text-decoration: none;
+}
+
+.description-box { 
+    margin-top: 30px; 
+    padding-top: 20px; 
+    border-top: 1px dashed #ddd; 
+}
+
+.badge-status { 
+    padding: 8px 15px; 
+    border-radius: 15px; 
+    font-size: 0.9rem; 
+}
+
+.breadcrumb-item a {
+    color: #b5838d;
+    text-decoration: none;
+}

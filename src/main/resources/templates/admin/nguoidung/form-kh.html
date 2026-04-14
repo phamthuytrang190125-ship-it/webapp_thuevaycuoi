@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${khachHang.maKH != null ? 'Cập Nhật Khách Hàng' : 'Thêm Khách Hàng Mới'}">Form Khách Hàng</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        body { background-color: #f8f9fa; }
+        .container { margin-top: 50px; max-width: 800px; }
+        .card { padding: 40px; border-radius: 15px; border: none; box-shadow: 0 10px 30px rgba(0,0,0,0.08); }
+        .form-header { border-bottom: 2px solid #b5838d; margin-bottom: 30px; padding-bottom: 10px; color: #6d597a; font-weight: bold; }
+        .btn-save { background-color: #b5838d; color: white; border: none; transition: 0.3s; }
+        .btn-save:hover { background-color: #a06e78; color: white; transform: translateY(-2px); }
+        label { font-weight: 600; color: #495057; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <h2 class="form-header">
+                <i class="fas fa-user-edit mr-2"></i>
+                <span th:text="${khachHang.maKH != null ? 'CẬP NHẬT KHÁCH HÀNG' : 'THÊM KHÁCH HÀNG MỚI'}"></span>
+            </h2>
+            
+            <form th:action="@{/admin/khachhang/save}" th:object="${khachHang}" method="POST">
+                <input type="hidden" th:field="*{maKH}" /> 
+                
+                <div class="row">
+                    <div class="form-group col-md-6">
+                        <label>Tên đăng nhập (Username):</label>
+                        <input type="text" th:field="*{username}" class="form-control" 
+                               th:readonly="${khachHang.maKH != null}" 
+                               placeholder="Nhập tên đăng nhập" required>
+                    </div>
+
+                    <div class="form-group col-md-6">
+                        <label>Mật khẩu:</label>
+                        <input type="password" th:field="*{password}" class="form-control" 
+                               placeholder="Nhập mật khẩu" 
+                               th:required="${khachHang.maKH == null}">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Họ và Tên khách hàng:</label>
+                    <input type="text" th:field="*{tenKH}" class="form-control" 
+                           placeholder="Ví dụ: Nguyễn Văn A" required>
+                </div>
+                
+                <div class="row">
+                    <div class="form-group col-md-6">
+                        <label>Vai Trò:</label>
+                        <select th:field="*{maVT}" class="form-control" required>
+                            <option value="2">Khách Hàng (User)</option>
+                            <option value="1">Quản Trị Viên (Admin)</option>
+                        </select>
+                    </div>
+                    <div class="form-group col-md-6">
+                        <label>Số Điện Thoại:</label>
+                        <input type="text" th:field="*{sdt}" class="form-control" placeholder="0901xxxxxx">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Email liên hệ:</label>
+                    <input type="email" th:field="*{email}" class="form-control" placeholder="example@gmail.com">
+                </div>
+
+                <div class="form-group">
+                    <label>Địa Chỉ cư trú:</label>
+                    <textarea th:field="*{diaChi}" class="form-control" rows="2" placeholder="Số nhà, tên đường..."></textarea>
+                </div>
+
+                <div class="mt-4 text-center">
+                    <button type="submit" class="btn btn-save px-5 py-2 shadow-sm">
+                        <i class="fas fa-save mr-1"></i> Lưu Thông Tin
+                    </button>
+                    <a th:href="@{/admin/khachhang/danhsach}" class="btn btn-secondary px-5 py-2 shadow-sm">
+                        <i class="fas fa-times mr-1"></i> Hủy bỏ
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

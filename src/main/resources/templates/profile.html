@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Tài Khoản Của Tôi - Wedding Dress</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        body { background-color: #fdfaf7; font-family: 'Poppins', sans-serif; }
+        .profile-card {
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            padding: 40px;
+            margin-top: 50px;
+        }
+        .profile-header {
+            border-bottom: 2px solid #fdfaf7;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+        }
+        .avatar-circle {
+            width: 100px;
+            height: 100px;
+            background-color: #b5838d;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            margin: 0 auto 20px;
+        }
+        .info-label { font-weight: 600; color: #6d597a; width: 160px; display: inline-block; }
+        .btn-back { background-color: #b5838d; color: white; border-radius: 25px; padding: 10px 30px; transition: 0.3s; border: none; }
+        .btn-back:hover { background-color: #a06e78; color: white; transform: scale(1.05); text-decoration: none; }
+        .info-value { color: #495057; font-size: 1.1rem; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="profile-card text-center">
+                <div class="profile-header">
+                    <div class="avatar-circle">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h2 style="color: #6d597a;">Thông Tin Tài Khoản</h2>
+                    <p class="text-muted" th:if="${kh != null}">Chào mừng bạn trở lại, <span th:text="${kh.tenKH}">Khách</span>!</p>
+                </div>
+
+                <div class="text-left px-lg-5" th:if="${kh != null}">
+                    <div class="mb-3">
+                        <span class="info-label"><i class="fas fa-id-card mr-2"></i> Họ tên:</span>
+                        <span class="info-value" th:text="${kh.tenKH}">Nguyễn Văn A</span>
+                    </div>
+                    <div class="mb-3">
+                        <span class="info-label"><i class="fas fa-envelope mr-2"></i> Email:</span>
+                        <span class="info-value" th:text="${kh.email != null && kh.email != '' ? kh.email : 'Chưa cập nhật'}">email@example.com</span>
+                    </div>
+                    <div class="mb-3">
+                        <span class="info-label"><i class="fas fa-phone mr-2"></i> Số điện thoại:</span>
+                        <span class="info-value" th:text="${kh.sdt != null && kh.sdt != '' ? kh.sdt : 'Chưa cập nhật'}">0123456789</span>
+                    </div>
+                    <div class="mb-3">
+                        <span class="info-label"><i class="fas fa-map-marker-alt mr-2"></i> Địa chỉ:</span>
+                        <span class="info-value" th:text="${kh.diaChi != null && kh.diaChi != '' ? kh.diaChi : 'Chưa cập nhật'}">Chưa cập nhật</span>
+                    </div>
+                    <div class="mb-3">
+                        <span class="info-label"><i class="fas fa-user-tag mr-2"></i> Username:</span>
+                        <span class="info-value" th:text="${kh.username}">user123</span>
+                    </div>
+                </div>
+
+                <div th:if="${kh == null}" class="alert alert-warning">
+                    Không tìm thấy thông tin người dùng. Vui lòng đăng nhập lại.
+                </div>
+
+                <div class="mt-5">
+                    <a th:href="@{/index}" class="btn btn-back">
+                        <i class="fas fa-arrow-left mr-2"></i> Quay lại Trang chủ
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

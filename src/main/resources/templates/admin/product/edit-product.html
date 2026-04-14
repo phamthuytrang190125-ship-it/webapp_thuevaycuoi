@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Chỉnh sửa Váy Cưới - Admin</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" th:href="@{/css/admin-style.css}">
+</head>
+<body class="bg-light">
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card admin-card p-4">
+                <h2 class="text-primary mb-4"><i class="fas fa-edit mr-2"></i>CHỈNH SỬA THÔNG TIN VÁY</h2>
+
+                <form th:action="@{/admin/product-edit}" th:object="${sanPham}" method="post" enctype="multipart/form-data">
+                    
+                    <input type="hidden" th:field="*{maSP}">
+
+                    <div class="form-group mb-3">
+                        <label class="font-weight-bold">Tên Váy Cưới</label>
+                        <input type="text" th:field="*{tenSP}" class="form-control" required>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 form-group mb-3">
+                            <label class="font-weight-bold">Giá Thuê (đ)</label>
+                            <input type="number" th:field="*{giaThue}" class="form-control" required>
+                        </div>
+                        <div class="col-md-6 form-group mb-3">
+                            <label class="font-weight-bold">Tiền Đặt Cọc (đ)</label>
+                            <input type="number" th:field="*{tienCoc}" class="form-control" required>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 form-group mb-3">
+                            <label class="font-weight-bold">Kích thước (Size)</label>
+                            <select th:field="*{kichThuoc}" class="form-control">
+                                <option value="S">Size S</option>
+                                <option value="M">Size M</option>
+                                <option value="L">Size L</option>
+                                <option value="XL">Size XL</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6 form-group mb-3">
+                            <label class="font-weight-bold">Trạng thái</label>
+                            <select th:field="*{trangThai}" class="form-control">
+                                <option value="AVAILABLE">Sẵn sàng cho thuê</option>
+                                <option value="RENTED">Đang được thuê</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label class="font-weight-bold">Mô tả chi tiết</label>
+                        <textarea th:field="*{moTaChiTiet}" class="form-control" rows="4"></textarea>
+                    </div>
+
+                    <div class="form-group mb-4">
+                        <label class="font-weight-bold">Hình ảnh sản phẩm</label>
+                        <div class="mb-2">
+                            <small class="text-muted">Ảnh hiện tại:</small><br>
+                            <img th:src="@{${sanPham.hinhAnh}}" style="width: 100px; height: 130px; object-fit: cover;" class="rounded border">
+                        </div>
+                        <input type="file" name="hinhanh" class="form-control-file">
+                        <small class="text-info fst-italic">* Để trống nếu không muốn thay đổi ảnh.</small>
+                    </div>
+
+                    <div class="d-flex justify-content-between">
+                        <a th:href="@{/admin/product}" class="btn btn-secondary px-4">Hủy bỏ</a>
+                        <button type="submit" class="btn btn-primary px-5 shadow">LƯU CẬP NHẬT</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

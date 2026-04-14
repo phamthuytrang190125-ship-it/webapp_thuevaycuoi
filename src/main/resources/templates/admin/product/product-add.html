@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Thêm Váy Cưới Mới</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+</head>
+<body class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <h2 class="mt-4 mb-4 text-center text-primary">THÊM VÁY CƯỚI MỚI</h2>
+            
+            <form th:action="@{/admin/product-add}" th:object="${sanPham}" method="post" enctype="multipart/form-data" class="shadow p-4 rounded bg-light">
+                
+                <div class="row">
+                    <div class="col-md-8 form-group">
+                        <label class="font-weight-bold">Tên váy cưới:</label>
+                        <input type="text" th:field="*{tenSP}" class="form-control" placeholder="Nhập tên váy..." required>
+                    </div>
+                    <div class="col-md-4 form-group">
+                        <label class="font-weight-bold">Loại danh mục:</label>
+                        <select th:field="*{maDM}" class="form-control" required>
+                            <option value="1">Váy cưới công chúa</option>
+                            <option value="2">Váy cưới đuôi cá</option>
+                            <option value="3">Váy cưới trễ vai</option>
+                            <option value="4">Váy cưới dáng chữ A</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-4 form-group">
+                        <label class="font-weight-bold">Kích thước (Size):</label>
+                        <input type="text" th:field="*{kichThuoc}" class="form-control" placeholder="Ví dụ: Size M, Freesize..." required>
+                    </div>
+                    <div class="col-md-4 form-group">
+                        <label class="font-weight-bold">Giá thuê (VNĐ):</label>
+                        <input type="number" step="0.01" th:field="*{giaThue}" class="form-control" placeholder="Ví dụ: 15000000" required>
+                    </div>
+                    <div class="col-md-4 form-group">
+                        <label class="font-weight-bold">Tiền cọc (VNĐ):</label>
+                        <input type="number" step="0.01" th:field="*{tienCoc}" class="form-control" placeholder="Ví dụ: 5000000" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="font-weight-bold">Hình ảnh sản phẩm:</label>
+                    <input type="file" name="hinhanh" class="form-control-file" accept="image/*" required>
+                    <small class="form-text text-muted">Vui lòng chọn file ảnh có định dạng .jpg, .png</small>
+                </div>
+
+                <div class="form-group">
+                    <label class="font-weight-bold">Mô tả chi tiết:</label>
+                    <textarea th:field="*{moTaChiTiet}" class="form-control" rows="4" placeholder="Nhập mô tả chất liệu, kiểu dáng..."></textarea>
+                </div>
+                
+                <input type="hidden" th:field="*{trangThai}" value="AVAILABLE">
+
+                <div class="text-center mt-4">
+                    <button type="submit" class="btn btn-success px-5">Lưu Váy Cưới</button>
+                    <a th:href="@{/admin/product}" class="btn btn-secondary px-4 ml-2">Hủy Bỏ</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

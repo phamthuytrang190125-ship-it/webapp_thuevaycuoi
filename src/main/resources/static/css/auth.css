@@ -1,0 +1,61 @@
+/* auth.css */
+body { 
+    background-color: #fdfaf7; 
+    font-family: 'Poppins', sans-serif; 
+}
+
+.auth-container { 
+    max-width: 450px; 
+    margin: 60px auto; 
+    background: #fff; 
+    padding: 40px; 
+    border-radius: 20px; 
+    box-shadow: 0 10px 30px rgba(181, 131, 141, 0.1); 
+}
+
+.btn-rose { 
+    background-color: #b5838d; 
+    color: white; 
+    border-radius: 25px; 
+    transition: 0.3s; 
+    border: none; 
+    font-weight: 600; 
+}
+
+.btn-rose:hover { 
+    background-color: #a06e78; 
+    color: white; 
+    transform: translateY(-2px); 
+    text-decoration: none;
+}
+
+.form-control { 
+    border-radius: 10px; 
+    border: 1px solid #eee; 
+    padding: 25px 15px; 
+    background-color: #fafafa; 
+}
+
+.auth-title { 
+    color: #6d597a; 
+    font-weight: bold; 
+    margin-bottom: 25px; 
+    text-align: center; 
+    letter-spacing: 1px; 
+}
+
+label { 
+    font-weight: 500; 
+    color: #555; 
+    font-size: 0.9rem; 
+}
+
+.alert { 
+    border-radius: 12px; 
+    font-size: 0.85rem; 
+}
+
+.modal-content {
+    border-radius: 20px;
+    border: none;
+}
