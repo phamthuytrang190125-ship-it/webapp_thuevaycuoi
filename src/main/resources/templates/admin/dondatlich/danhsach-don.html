@@ -1,103 +1,128 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Quản lý Đơn Đặt Lịch - Admin</title>
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
-    <link rel="stylesheet" th:href="@{/css/admin-style.css}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bridal Luxury - Dashboard</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
 </head>
 <body>
 
-<div class="admin-wrapper">
-
-    <div class="admin-sidebar">
-        <div class="brand">
-            <i class="fas fa-gem mr-2"></i> ADMIN PANEL
-        </div>
-        <div class="nav flex-column mt-3">
-            <a class="nav-link" th:href="@{/admin/product}">
-                <i class="fas fa-boxes"></i> Quản lý Váy Cưới
+    <nav class="navbar d-flex justify-content-between align-items-center">
+        <div class="d-flex align-items-center">
+            <a class="navbar-brand me-5" href="#">
+                <i class="fa-solid fa-crown"></i> Bridal Luxury
             </a>
-            
-            <a class="nav-link" th:href="@{/admin/user}">
-                <i class="fas fa-users"></i> Quản lý Người Dùng
-            </a>
-            
-            <a class="nav-link active" th:href="@{/admin/order}">
-                <i class="fas fa-calendar-check"></i> Quản lý Đặt Lịch
-            </a>
-            
-            <div class="dropdown-divider border-secondary my-3"></div>
-            
-            <a class="nav-link text-warning" th:href="@{/Home}">
-                <i class="fas fa-store"></i> Xem trang Web
-            </a>
-            <a class="nav-link text-danger" th:href="@{/logout}">
-                <i class="fas fa-sign-out-alt"></i> Đăng xuất
-            </a>
-        </div>
-    </div>
-
-    <div class="admin-content">
-        <div class="card admin-card p-4">
-            <div class="d-flex justify-content-between align-items-center mb-4">
-                <h2 class="text-primary font-weight-bold"><i class="fas fa-file-invoice-dollar mr-2"></i>QUẢN LÝ ĐƠN ĐẶT LỊCH</h2>
-                <span class="badge badge-secondary p-2" style="font-size: 1rem;" th:text="${'Tổng số: ' + dsDonThue.size() + ' đơn'}"></span>
+            <div class="d-none d-md-flex">
+                <a href="#" class="nav-link">Trang chủ</a>
+                <a href="#" class="nav-link">Giới thiệu</a>
+                <a href="#" class="nav-link">Cửa hàng</a>
+                <a href="#" class="nav-link">Liên hệ</a>
             </div>
+        </div>
+        
+        <div class="d-flex align-items-center gap-3">
+            <span class="user-greeting">Xin chào, <span class="user-name">trungthien</span></span>
+            <button class="btn btn-shop"><i class="fa-solid fa-user"></i> Quản lý Shop</button>
+            <button class="btn btn-logout">Đăng xuất</button>
+        </div>
+    </nav>
 
-            <table class="table table-hover border">
-                <thead>
-                    <tr class="text-center">
-                        <th>Mã Đơn</th>
-                        <th>Mã Khách</th>
-                        <th>Ngày Bắt Đầu</th>
-                        <th>Ngày Kết Thúc</th>
-                        <th>Tổng Tiền</th>
-                        <th>Trạng Thái</th>
-                        <th>Thao Tác</th>
+    <div class="dashboard-container">
+        
+        <div class="d-flex justify-content-between align-items-end">
+            <h2 class="dashboard-title mb-0">
+                <i class="fa-solid fa-chart-line"></i> Dashboard
+            </h2>
+            <div class="d-flex">
+                <div class="stat-badge">Đơn hẹn: <span>6</span></div>
+                <div class="stat-badge">Kho váy: <span>65</span></div>
+                <div class="stat-badge">Chi nhánh: <span>51</span></div>
+            </div>
+        </div>
+
+        <div class="custom-tabs">
+            <a href="#" class="custom-tab-item active"><i class="fa-solid fa-calendar-check text-pink"></i> Quản Lý Booking</a>
+            <a href="#" class="custom-tab-item"><i class="fa-solid fa-person-dress text-primary"></i> Quản Lý Váy Cưới</a>
+            <a href="#" class="custom-tab-item"><i class="fa-solid fa-store text-danger"></i> Quản Lý Cửa Hàng</a>
+        </div>
+
+        <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" placeholder="Gõ tên khách hoặc SĐT để tìm...">
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-borderless align-middle">
+                <thead style="border-radius: 10px; overflow: hidden;">
+                    <tr>
+                        <th style="border-top-left-radius: 10px; border-bottom-left-radius: 10px;">ID</th>
+                        <th>Khách hàng</th>
+                        <th>Váy muốn thử</th>
+                        <th>Ngày hẹn</th>
+                        <th>Chi nhánh</th>
+                        <th>Trạng thái</th>
+                        <th style="border-top-right-radius: 10px; border-bottom-right-radius: 10px;">Thao tác</th>
                     </tr>
                 </thead>
                 <tbody>
-                    <tr th:each="don : ${dsDonThue}" class="text-center align-middle">
-                        <td th:text="${don.maDH}" class="font-weight-bold"></td>
-                        <td th:text="${don.maND}"></td>
-                        
-                        <td th:text="${#temporals.format(don.ngayBatDauThue, 'dd/MM/yyyy')}"></td>
-                        <td th:text="${#temporals.format(don.ngayKetThucThue, 'dd/MM/yyyy')}"></td>
-                        
-                        <td class="text-danger font-weight-bold" th:text="${#numbers.formatDecimal(don.tongTien, 0, 'COMMA', 0, 'POINT') + ' đ'}"></td>
-                        
+                    <tr>
+                        <td class="text-muted fw-bold">#6</td>
                         <td>
-                            <span th:if="${don.trangThaiDonHang == 'PENDING'}" class="badge badge-warning p-2">Chờ Duyệt</span>
-                            <span th:if="${don.trangThaiDonHang == 'CONFIRMED'}" class="badge badge-info p-2">Đã Chốt</span>
-                            <span th:if="${don.trangThaiDonHang == 'COMPLETED'}" class="badge badge-success p-2">Hoàn Thành</span>
-                            <span th:if="${don.trangThaiDonHang == 'CANCELLED'}" class="badge badge-danger p-2">Đã Hủy</span>
+                            <p class="customer-name">Nguyễn Ngọc Phương Vy</p>
+                            <span class="customer-phone">0713704948</span>
                         </td>
-                        
+                        <td>Váy cưới Thiên Nga</td>
+                        <td class="text-danger fw-bold" style="font-size: 0.9rem;">15:30 - 29/03/2026</td>
+                        <td>Calla Wedding</td>
+                        <td><span class="status-pending">Chờ duyệt</span></td>
                         <td>
-                            <a th:href="@{/admin/dondatlich/chitiet/{id}(id=${don.maDH})}" class="btn btn-sm btn-info btn-action text-white" title="Xem chi tiết">
-                                <i class="fas fa-eye"></i>
-                            </a>
-                            <a th:href="@{/admin/dondatlich/xoa/{id}(id=${don.maDH})}" 
-                               class="btn btn-sm btn-danger btn-action" 
-                               onclick="return confirm('Bạn có chắc chắn muốn xóa đơn đặt lịch này không?')" title="Xóa đơn">
-                                <i class="fas fa-trash"></i>
-                            </a>
+                            <button class="btn-action d-block mb-1">Sửa</button>
+                            <button class="btn-action d-block text-danger border-danger" style="background-color: #fff5f5;">Xóa</button>
                         </td>
                     </tr>
                     
-                    <tr th:if="${#lists.isEmpty(dsDonThue)}">
-                        <td colspan="7" class="text-center text-muted py-5">Chưa có đơn đặt lịch nào trên hệ thống.</td>
+                    <tr>
+                        <td class="text-muted fw-bold">#5</td>
+                        <td>
+                            <p class="customer-name">Hoàng Thiên An</p>
+                            <span class="customer-phone">0448054805</span>
+                        </td>
+                        <td>Váy cưới công chúa tinh tú</td>
+                        <td class="text-danger fw-bold" style="font-size: 0.9rem;">09:00 - 28/03/2026</td>
+                        <td>CEM Bridal Studio</td>
+                        <td><span class="status-approved">Đã duyệt</span></td>
+                        <td>
+                            <button class="btn-action d-block mb-1">Sửa</button>
+                            <button class="btn-action d-block text-danger border-danger" style="background-color: #fff5f5;">Xóa</button>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="text-muted fw-bold">#4</td>
+                        <td>
+                            <p class="customer-name">Nguyễn Huỳnh Như</p>
+                            <span class="customer-phone">0332802347</span>
+                        </td>
+                        <td>Váy cưới công chúa ren hoa phối tay voan xếp ly</td>
+                        <td class="text-danger fw-bold" style="font-size: 0.9rem;">14:30 - 28/03/2026</td>
+                        <td>Hanah Bridal</td>
+                        <td><span class="status-approved">Đã duyệt</span></td>
+                        <td>
+                            <button class="btn-action d-block mb-1">Sửa</button>
+                            <button class="btn-action d-block text-danger border-danger" style="background-color: #fff5f5;">Xóa</button>
+                        </td>
                     </tr>
                 </tbody>
             </table>
         </div>
     </div>
 
-</div>
-
-<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

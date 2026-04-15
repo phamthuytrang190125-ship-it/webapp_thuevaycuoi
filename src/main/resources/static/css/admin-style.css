@@ -1,82 +1,207 @@
-/* =========================================
-   1. CẤU TRÚC DASHBOARD (CHIA 2 CỘT)
-   ========================================= */
-.admin-wrapper {
-    display: flex;
-    min-height: 100vh;
-    background-color: #fdfaf7; /* Tông màu nền tổng thể */
+/* dashboard.css */
+:root {
+    --primary-pink: #d87093;
+    --light-pink: #fdf2f4;
+    --border-pink: #f4c2d7;
+    --text-dark: #4a4a4a;
+    --text-gray: #888;
 }
 
-/* Cột bên trái (Sidebar) */
-.admin-sidebar {
-    width: 260px;
-    background-color: #6d597a; /* Màu tím trầm chủ đạo */
-    color: white;
-    box-shadow: 4px 0 10px rgba(0,0,0,0.05);
+body {
+    font-family: 'Nunito', sans-serif;
+    background-color: #fafafa;
+    color: var(--text-dark);
 }
 
-.admin-sidebar .brand {
-    padding: 25px 20px;
-    font-size: 1.2rem;
+/* --- Navbar --- */
+.navbar {
+    background-color: #fff;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+    padding: 15px 30px;
+}
+.navbar-brand {
+    font-family: 'Playfair Display', serif;
+    color: var(--primary-pink) !important;
+    font-size: 1.5rem;
+}
+.nav-link {
+    color: var(--text-dark);
+    font-weight: 600;
+    margin: 0 10px;
+}
+.nav-link:hover {
+    color: var(--primary-pink);
+}
+.user-greeting {
+    color: var(--text-gray);
+}
+.user-name {
+    color: var(--primary-pink);
     font-weight: bold;
-    text-align: center;
-    border-bottom: 1px solid rgba(255,255,255,0.1);
-    letter-spacing: 1px;
+}
+.btn-shop {
+    background-color: #333;
+    color: #fff;
+    border-radius: 20px;
+    padding: 8px 20px;
+    font-size: 0.9rem;
+}
+.btn-logout {
+    border: 1px solid var(--border-pink);
+    color: var(--primary-pink);
+    border-radius: 20px;
+    padding: 8px 20px;
+    background: #fff;
+    font-size: 0.9rem;
 }
 
-.admin-sidebar .nav-link {
-    color: #fdfaf7;
-    padding: 16px 20px;
-    font-size: 1rem;
-    display: block;
-    transition: all 0.3s ease;
-}
-
-/* Hiệu ứng khi di chuột vào hoặc đang ở trang đó */
-.admin-sidebar .nav-link:hover, 
-.admin-sidebar .nav-link.active {
-    background-color: #5b4a66;
-    color: white;
-    border-left: 5px solid #b5838d; /* Điểm nhấn viền hồng */
-}
-
-.admin-sidebar .nav-link i {
-    width: 30px; /* Giúp các icon xếp thẳng hàng dọc */
-}
-
-/* Cột nội dung bên phải */
-.admin-content {
-    flex-grow: 1;
+/* --- Main Content --- */
+.dashboard-container {
+    max-width: 1200px;
+    margin: 40px auto;
+    background: #fff;
     padding: 30px;
-    overflow-y: auto;
-    height: 100vh;
-}
-
-
-/* =========================================
-   2. ĐỊNH DẠNG CÁC THÀNH PHẦN (CARD, BẢNG, NÚT)
-   ========================================= */
-.admin-card {
-    border: none;
     border-radius: 15px;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
-    background-color: #ffffff;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.03);
 }
 
-.table thead {
-    background-color: #6d597a;
-    color: white;
+/* --- Header Dashboard --- */
+.dashboard-title {
+    font-family: 'Playfair Display', serif;
+    color: var(--primary-pink);
+    font-size: 2rem;
+}
+.stat-badge {
+    border: 1px solid #eee;
+    border-radius: 20px;
+    padding: 8px 15px;
+    font-size: 0.9rem;
+    color: var(--text-dark);
+    margin-left: 10px;
+}
+.stat-badge span {
+    color: var(--primary-pink);
+    font-weight: bold;
 }
 
-.img-admin-thumb {
-    width: 60px;
-    height: 80px;
-    object-fit: cover;
-    border-radius: 5px;
+/* --- Tabs --- */
+.custom-tabs {
+    border-bottom: 1px solid #eee;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+.custom-tab-item {
+    display: inline-block;
+    padding: 10px 20px;
+    color: var(--text-gray);
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+}
+.custom-tab-item.active {
+    color: var(--primary-pink);
+    border-bottom: 3px solid var(--primary-pink);
+}
+.custom-tab-item i {
+    margin-right: 8px;
+}
+
+/* --- Search Bar --- */
+.search-box {
+    position: relative;
+    max-width: 300px;
+    margin-left: auto;
+    margin-bottom: 20px;
+}
+.search-box input {
+    border-radius: 20px;
     border: 1px solid #ddd;
+    padding: 8px 15px 8px 35px;
+    width: 100%;
+    font-size: 0.9rem;
+}
+.search-box i {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #0d6efd; 
 }
 
-.btn-action {
-    border-radius: 10px;
+/* --- Table --- */
+.table {
+    vertical-align: middle;
+}
+.table thead {
+    background-color: var(--light-pink);
+}
+.table th {
+    color: var(--primary-pink);
+    font-weight: 600;
+    border-bottom: none;
+    padding: 15px;
+}
+.table td {
+    padding: 15px;
+    border-bottom: 1px solid #f8f9fa;
+}
+.customer-name {
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 0;
+}
+.customer-phone {
+    color: var(--text-gray);
+    font-size: 0.85rem;
+}
+
+/* Status Badges */
+.status-pending {
+    background-color: #fff8e1;
+    color: #ffc107;
     padding: 5px 12px;
+    border-radius: 15px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+.status-approved {
+    background-color: #e3f2fd;
+    color: #2196f3;
+    padding: 5px 12px;
+    border-radius: 15px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+/* Action Buttons */
+.btn-action {
+    border: 1px solid var(--border-pink);
+    color: var(--primary-pink);
+    background: #fff;
+    padding: 4px 12px;
+    border-radius: 5px;
+    font-size: 0.85rem;
+    margin: 2px;
+    transition: all 0.2s;
+}
+.btn-action:hover {
+    background: var(--light-pink);
+}
+
+/* --- Hình ảnh Thumbnail trong bảng --- */
+.img-admin-thumb {
+    width: 70px;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid var(--border-pink); /* Viền màu hồng nhạt cho tone-sur-tone */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+/* Đề phòng trường hợp trong HTML bạn chưa gắn class .img-admin-thumb */
+.table tbody img {
+    max-width: 80px;
+    max-height: 100px;
+    object-fit: cover;
+    border-radius: 8px;
 }
